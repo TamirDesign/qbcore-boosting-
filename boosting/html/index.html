@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rahe Boosting UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <img src="logo.svg" class="logo" alt="Logo">
+            <nav class="nav">
+                <a href="#" onclick="showPage('main')">Home</a>
+                <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+                <a href="#" onclick="showPage('shop')">Store</a>
+                <a href="#" onclick="showPage('profile')">History</a>
+                <a href="#" onclick="showPage('leaderboard')">Leaderboard</a>
+            </nav>
+            <button class="profile-btn" onclick="showPage('profile')">User profile</button>
+        </header>
+        <main>
+            <div id="page-dashboard" class="page" style="display:none">
+                <section class="dashboard">
+                    <h2>Dashboard</h2>
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <div class="dashboard-label">Level</div>
+                            <div class="dashboard-value" id="dashboard-level">D class</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="dashboard-label">Reputation</div>
+                            <div class="dashboard-value" id="dashboard-rep">0</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="dashboard-label">Crypto</div>
+                            <div class="dashboard-value" id="dashboard-crypto">0</div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="dashboard-label">Completed Jobs</div>
+                            <div class="dashboard-value" id="dashboard-jobs">0</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div id="page-main" class="page">
+                <section class="level-progress">
+                    <div class="level-labels">
+                        <div class="level active">D class</div>
+                        <div class="level">C class</div>
+                        <div class="level">B class</div>
+                        <div class="level">A class</div>
+                        <div class="level">S class</div>
+                    </div>
+                    <div class="level-bar"><div class="level-bar-inner" style="width: 20%"></div></div>
+                </section>
+                    <section class="active-contract" id="active-contract-section" style="display:none">
+                        <h2>Active boosting contract</h2>
+                        <div class="contract-card" id="active-contract-card">
+                            <div class="contract-class">D</div>
+                            <div class="contract-info">
+                                <div><b>Vehicle</b> <span class="contract-vehicle">Declasse Voodoo Custom</span> boosting contract</div>
+                                <div class="contract-desc">D class vehicle, with the license plate of <span class="contract-plate">2662WBST</span></div>
+                            </div>
+                            <div class="contract-meta">
+                                <div><span class="icon">⏰</span> Time remaining: <span class="contract-timer">Loading...</span></div>
+                                <div><span class="icon">💰</span> Reward: <span class="contract-reward">$1333</span> and <span class="contract-crypto">1 SojoCoins</span></div>
+                            </div>
+                            <div class="contract-actions">
+                                <button class="action-btn green" title="Track"><span>🟢</span></button>
+                                <button class="action-btn yellow" title="GPS"><span>🟡</span></button>
+                                <button class="action-btn gold" title="Gift"><span>🟠</span></button>
+                                <button class="action-btn red" title="Cancel"><span>🔴</span></button>
+                            </div>
+                        </div>
+                    </section>
+                <section class="available-contracts">
+                    <h2>Available boosting contracts</h2>
+                    <div class="contracts-list empty">
+                        <div class="empty-contracts">
+                            Currently there are no available boosting contracts.<br>
+                            <span>If you have turned on the receiving of contracts (button 'Start receiving contracts'), then over time new contracts will appear here.</span>
+                        </div>
+                    </div>
+                    <button class="start-contracts-btn" onclick="startReceivingContracts()">Start receiving contracts</button>
+                </section>
+            </div>
+            <div id="page-shop" class="page" style="display:none">
+                <section class="shop">
+                    <h2>Store</h2>
+                    <div class="shop-items">
+                        <div class="shop-item">
+                            <div class="shop-item-title">Custom Car: Porsche</div>
+                            <div class="shop-item-desc">Unlock a unique Porsche for boosting jobs.</div>
+                            <button class="shop-buy-btn" onclick="buyItem('porsche')">Buy</button>
+                        </div>
+                        <div class="shop-item">
+                            <div class="shop-item-title">Harness</div>
+                            <div class="shop-item-desc">Stay safe and avoid being thrown from your car during chases.</div>
+                            <button class="shop-buy-btn" onclick="buyItem('harness')">Buy</button>
+                        </div>
+                        <div class="shop-item">
+                            <div class="shop-item-title">Tracking Disabler</div>
+                            <div class="shop-item-desc">Disable police trackers on boosting vehicles for a limited time.</div>
+                            <button class="shop-buy-btn" onclick="buyItem('tracker')">Buy</button>
+                        </div>
+                        <div class="shop-item">
+                            <div class="shop-item-title">Car Parts</div>
+                            <div class="shop-item-desc">Upgrade or repair your boosting vehicles for better performance.</div>
+                            <button class="shop-buy-btn" onclick="buyItem('parts')">Buy</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div id="page-profile" class="page" style="display:none">
+                <section class="profile">
+                    <h2>User Profile</h2>
+                    <div class="profile-card">
+                        <img id="profile-picture" class="profile-picture" src="https://ui-avatars.com/api/?name=User" alt="Profile Picture">
+                        <div class="profile-info">
+                            <div class="profile-nickname-label">Nickname:</div>
+                            <input id="profile-nickname" class="profile-nickname" type="text" value="User" maxlength="24">
+                            <button class="profile-save-btn" onclick="saveProfile()">Save</button>
+                        </div>
+                        <div class="profile-picture-upload">
+                            <label for="profile-picture-input" class="profile-upload-label">Change Picture</label>
+                            <input id="profile-picture-input" type="file" accept="image/*" style="display:none" onchange="uploadProfilePicture(event)">
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div id="page-leaderboard" class="page" style="display:none">Leaderboard Page (Top Players)</div>
+        </main>
+    </div>
+    <script src="ui.js"></script>
+</body>
+</html>
